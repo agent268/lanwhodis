@@ -64,6 +64,14 @@ OS and device type feed each other (a Roku OS device is a streaming box; a Windo
 is a computer). Not implemented: passive TCP/IP-stack and DHCP fingerprinting (need raw sockets), SMB dialect
 probing (planned alongside the steamos-fm SMB integration).
 
+## Building a standalone app
+
+    powershell -File scripts\build.ps1        # Windows -> dist\LanWhodis\LanWhodis.exe + dist\LanWhodis-<ver>-win64.zip
+    scripts/build.sh                           # Linux / SteamOS -> dist/LanWhodis/LanWhodis + .tar.gz
+
+Runs the tests, bundles with PyInstaller (`lanwhodis.spec`: GUI exe + `lanwhodis-cli` console exe in one folder, unused
+Qt modules excluded), then smoke-tests the frozen CLI. Flags: `-Clean`/`--clean`, `-NoTests`/`--no-tests`, `-NoZip`.
+
 ## Linux testing
 
 Tests run on Windows and in WSL (`Ubuntu-26.04`): `pytest` covers the `ip neigh` / `route print` / `arp -a` parsers
